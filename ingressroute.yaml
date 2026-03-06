@@ -1,0 +1,51 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: qa-test-app-ingressroute
+  namespace: default
+  labels:
+    app: qa-test-app
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`qa-test-app.localhost`)
+      kind: Rule
+      services:
+        - name: qa-test-app
+          namespace: default
+          port: 8000
+          scheme: http
+          strategy: RoundRobin
+          healthCheck:
+            path: /
+            interval: 10s
+            timeout: 3s
+            scheme: http
+      middlewares:
+        - name: default-retry
+        - name: default-circuitbreaker
+        - name: default-compress
+        - name: default-buffering
+        - name: default-headers
+    - match: Host(`qa-test-app.framework.autopath.ai`)
+      kind: Rule
+      services:
+        - name: qa-test-app
+          namespace: default
+          port: 8000
+          scheme: http
+          strategy: RoundRobin
+          healthCheck:
+            path: /
+            interval: 10s
+            timeout: 3s
+            scheme: http
+      middlewares:
+        - name: default-retry
+        - name: default-circuitbreaker
+        - name: default-compress
+        - name: default-buffering
+        - name: default-headers
+
