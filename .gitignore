@@ -1,0 +1,4 @@
+AGENTS.md
+.codex_auth_*
+.codex/
+*.codex_auth*
