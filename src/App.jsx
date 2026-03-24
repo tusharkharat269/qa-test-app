@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import ContactPage from './pages/ContactPage';
 import { FiMenu, FiSearch, FiX } from 'react-icons/fi';
 
 const API_BASE = import.meta.env.VITE_BLOG_API_BASE_URL || '/api';
@@ -501,7 +502,7 @@ function App() {
         <Route path="/news" element={<PlaceholderPage title="News" />} />
         <Route path="/guides" element={<PlaceholderPage title="Guides" />} />
         <Route path="/about" element={<PlaceholderPage title="About" />} />
-        <Route path="/contact" element={<PlaceholderPage title="Contact" />} />
+        <Route path="/contact" element={<div className="min-h-screen bg-sand-100"><Header /><div className="mx-auto w-full max-w-6xl px-6 py-12"><ContactPage /></div><Footer /></div>} />
         <Route path="/privacy" element={<PlaceholderPage title="Privacy Policy" />} />
         <Route path="/terms" element={<PlaceholderPage title="Terms & Conditions" />} />
       </Routes>
